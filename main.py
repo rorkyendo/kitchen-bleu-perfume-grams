@@ -44,6 +44,14 @@ def main() -> None:
     assert 1 <= len(RECIPE) + 1 <= 800, "entry outside 1-800 characters"
     oils_g = round(sum(g for _, g in OILS), 1)
     assert oils_g == 5.4, oils_g
+    # Pyramid subtotals: the base must outweigh the top so the woody
+    # dry-down anchors the citrus, and the heart bridges the two.
+    grams = dict(OILS)
+    top_g = round(grams["lemon"] + grams["mint"], 1)
+    heart_g = round(grams["grapefruit"] + grams["ginger"], 1)
+    base_g = round(grams["cedarwood"] + grams["sandalwood"] + grams["incense"], 1)
+    assert (top_g, heart_g, base_g) == (1.8, 1.6, 2.0), (top_g, heart_g, base_g)
+    assert base_g > top_g > heart_g
     assert round(oils_g + ALCOHOL_G, 1) == 30.0
     assert round(oils_g / 30.0, 2) == 0.18, "18% strength"
     for note, grams in OILS:
